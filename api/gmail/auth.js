@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import {gmailConfig,cookie,sendJson} from '../_lib/gmail.js';
+import {gmailConfig,cookie,sendJson} from '../../lib/gmail.js';
 export default function handler(req,res){
  if(req.method!=='GET')return sendJson(res,405,{error:'Method not allowed'});
  const cfg=gmailConfig();if(!cfg.configured)return sendJson(res,503,{configured:false,error:'Google Workspace OAuth is not configured. Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and GMAIL_SESSION_ENCRYPTION_KEY in Vercel Environment Variables, then redeploy.'});
