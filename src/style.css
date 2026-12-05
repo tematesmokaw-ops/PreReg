@@ -48,3 +48,8 @@
 .gmail-setup-note{font-size:10px;line-height:1.5;color:#8b6a36;max-width:290px}
 .draft-actions{align-items:center}
 @media(max-width:700px){.import-preview-head{flex-direction:column}.draft-actions{align-items:flex-start}}
+
+
+.resource-web-search{margin:-7px 0 12px;font-size:11px}
+.resource-web-search a{color:#5968c2;text-decoration:none;font-weight:700}
+.resource-web-search a:hover{text-decoration:underline}
