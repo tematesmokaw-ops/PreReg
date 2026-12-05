@@ -1,4 +1,4 @@
-import {gmailConfig,cookie,cookieMap,seal,sendJson} from '../_lib/gmail.js';
+import {gmailConfig,cookie,cookieMap,seal,sendJson} from '../../lib/gmail.js';
 export default async function handler(req,res){
  if(req.method!=='GET')return sendJson(res,405,{error:'Method not allowed'});
  const cfg=gmailConfig(),cookies=cookieMap(req),{code,state,error}=req.query||{};
