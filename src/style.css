@@ -5,3 +5,28 @@
 /* Workflow and crisis handoff additions */
 .crisis-intro{display:flex;gap:13px;align-items:flex-start;background:#fff7e8;border:1px solid #f1dfba;color:#8b5b16;padding:17px;border-radius:12px;margin-bottom:16px}.crisis-intro p,.crisis-card p,.crisis-hold p,.crisis-callout p{font-size:12px;line-height:1.55;margin:5px 0 0;color:#7e6a4b}.crisis-list{display:grid;gap:12px}.crisis-card{background:white;border:1px solid #f0d7c6;border-left:4px solid #d97757;border-radius:12px;padding:17px}.crisis-card-top{display:flex;justify-content:space-between;gap:12px}.crisis-card h3{font:700 16px Manrope;margin:5px 0}.crisis-card-top p{color:#a65d42}.crisis-card .status-pill{display:flex;align-items:center;gap:5px;height:max-content}.handoff-meta{display:flex;gap:20px;flex-wrap:wrap;margin:15px 0;color:#68758a;font-size:11px}.handoff-meta span{display:flex;align-items:center;gap:6px}.assign-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.assign-row label,.crisis-hold label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#596579;flex:1;min-width:190px}.assign-row select,.crisis-hold select{border:1px solid #e3e8f0;border-radius:8px;padding:10px;background:white;color:#344157;font-size:12px}.crisis-hold{background:#fff7f2;border:1px solid #f2d5c8;border-radius:10px;padding:15px;margin:17px 0}.crisis-hold-title{display:flex;gap:10px;color:#bd6247;align-items:flex-start}.crisis-hold-title b,.crisis-callout b{font-size:13px}.crisis-hold-title p{margin-top:3px}.crisis-hold>p{color:#596579;margin:12px 0}.crisis-hold label{margin:12px 0}.inline-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.crisis-callout{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7f8ff;border:1px solid #e1e5fb;border-radius:10px;padding:13px;margin:17px 0}.crisis-callout p{color:#737f94}.danger-button{background:#fff0ed;color:#b74e3d;border:1px solid #f2d2ca;border-radius:8px;padding:10px 12px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.staff-chips{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.staff-chip{display:inline-flex;align-items:center;gap:8px;background:#f0f2f8;color:#46536a;padding:7px 10px;border-radius:20px;font-size:12px}.staff-chip button{border:0;background:transparent;color:#7a8495;font-size:17px;line-height:1}.staff-form{display:flex;gap:8px;margin-top:12px}.staff-form input{flex:1;min-width:0;border:1px solid #e3e8f0;border-radius:8px;padding:10px;font-size:12px}.tiny{font-size:10px}.panel .tiny{margin-top:18px}.primary:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:700px){.crisis-callout{align-items:flex-start;flex-direction:column}.assign-row{align-items:stretch}.assign-row button{align-self:flex-start}.staff-form{flex-direction:column}.handoff-meta{gap:9px;flex-direction:column}}
+
+
+/* Daily workflow additions: phone log, imports, resources and follow-up */
+.quick-actions{display:flex;gap:8px;margin:-8px 0 14px;flex-wrap:wrap}
+.desk-call{background:#f8f9ff;border:1px solid #e5e8fb;border-radius:10px;padding:14px!important;margin:14px 0}
+.call-number{display:flex;align-items:center;gap:9px;color:#4f5fbd;font-size:13px;margin:12px 0}
+.call-log-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.call-log-form label{display:flex;flex-direction:column;gap:6px;color:#596579;font-size:11px;font-weight:700}
+.call-log-form input,.call-log-form select,.call-log-form textarea,.add-document-form input,.resource-search input{border:1px solid #e3e8f0;border-radius:8px;padding:9px;background:#fff;color:#344157;font-size:12px;min-width:0}
+.call-log-form .call-notes{grid-column:1/-1}
+.call-log-form textarea{resize:vertical}
+.call-log-form button{justify-self:start}
+.add-document-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:10px 0}
+.draft-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gmail-draft{color:#3b4962;text-decoration:none}
+.resource-search{display:flex;gap:9px;margin:17px 0}
+.resource-search input{flex:1}
+.resource-result{background:#f7f8fc;border:1px solid #e8edf4;border-radius:9px;padding:14px;color:#596579;font-size:12px;line-height:1.65;white-space:pre-wrap}
+.official-links{display:flex;flex-direction:column;gap:9px;margin-top:18px;font-size:12px}
+.official-links a{color:#4f5fbd;text-decoration:none}
+.official-links a:hover{text-decoration:underline}
+.import-drop{border:1px dashed #bbc4d8;border-radius:12px;padding:25px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#5968c2;background:#fafbff;margin:18px 0;cursor:pointer;font-size:12px}
+.import-drop input{max-width:210px;font-size:11px}
+.import-message{font-size:12px;color:#32855f}
+@media(max-width:700px){.call-log-form{grid-template-columns:1fr}.call-log-form .call-notes{grid-column:auto}.add-document-form{grid-template-columns:1fr}.resource-search{flex-direction:column}.quick-actions{margin-top:0}}
