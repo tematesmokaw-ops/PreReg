@@ -25,7 +25,15 @@ export default async function handler(req,res){
  if(/@|(?:\+?\d[\d\s().-]{6,}\d)/.test(q))return respond(res,400,{error:'Search only general topics. Remove email addresses, phone numbers, and identifying numbers.'});
  const query=q+' (site:gov OR site:myflorida.com OR site:fldoe.org OR site:k12.fl.us OR site:myflfamilies.com)';
  let matches=[],providers=[];
- try{
+ if(process.env.GOOGLE_CSE_API_KEY&&process.env.GOOGLE_CSE_ENGINE_ID){
+  try{
+   const url=new URL('https://www.googleapis.com/customsearch/v1');
+   url.searchParams.set('key',process.env.GOOGLE_CSE_API_KEY);url.searchParams.set('cx',process.env.GOOGLE_CSE_ENGINE_ID);url.searchParams.set('q',query);url.searchParams.set('num','10');
+   const response=await fetch(url.toString());const data=await response.json();
+   if(response.ok&&Array.isArray(data.items)){matches=data.items.filter(x=>official(x.link)).map(x=>{let domain='';try{domain=new URL(x.link).hostname.replace(/^www\\./,'')}catch{}return {title:x.title,url:x.link,snippet:x.snippet||'Official government or school-district search result.',domain,source:'Live Google Programmable Search'};});if(matches.length)providers.push('Google Programmable Search');}
+  }catch{}
+ }
+ if(!matches.length)try{
   const bing=await fetch('https://www.bing.com/search?format=rss&q='+encodeURIComponent(query),{headers:{'User-Agent':'Mozilla/5.0 (compatible; SupportHubResourceSearch/1.0)','Accept':'application/rss+xml, application/xml, text/xml'}});
   if(bing.ok){matches=parseBing(await bing.text());if(matches.length)providers.push('Bing');}
  }catch{}
@@ -34,5 +42,5 @@ export default async function handler(req,res){
   if(ddg.ok){matches=parseDuck(await ddg.text());if(matches.length)providers.push('DuckDuckGo');}
  }catch{}
  const results=[...matches,...curated.filter(c=>!matches.some(m=>m.url===c.url))].slice(0,10);
- return respond(res,200,{query:q,results,live:matches.length>0,notice:matches.length?'Live official-source search results are shown first.':'Live search providers returned no verified official matches; showing curated official starting points.'},'s-maxage=300, stale-while-revalidate=600');
+ return respond(res,200,{query:q,results,live:matches.length>0,notice:matches.length?'Live official-source search results are shown first.':(process.env.GOOGLE_CSE_API_KEY&&process.env.GOOGLE_CSE_ENGINE_ID?'Live search providers returned no verified official matches; showing curated official starting points.':'For fully live results, an administrator must configure GOOGLE_CSE_API_KEY and GOOGLE_CSE_ENGINE_ID. Showing curated official starting points until then.')},'s-maxage=300, stale-while-revalidate=600');
 }
