@@ -1,0 +1,25 @@
+function decodeHtml(value=''){return value.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&#x27;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).trim();}
+function official(url){try{const h=new URL(url).hostname.toLowerCase();return h.endsWith('.gov')||h==='gov'||h.endsWith('.myflorida.com')||h==='myflorida.com'||h.endsWith('.fldoe.org')||h==='fldoe.org'||h.endsWith('.k12.fl.us')||h.endsWith('.myflfamilies.com')||h==='flsenate.gov'||h.endsWith('.flsenate.gov')||h==='floridahealth.gov'||h.endsWith('.floridahealth.gov');}catch{return false;}}
+function unwrap(href){try{const u=new URL(href,'https://html.duckduckgo.com');if(u.searchParams.has('uddg'))return decodeURIComponent(u.searchParams.get('uddg'));return u.toString();}catch{return '';}}
+const curated=[
+ {title:'Florida APD — Agency information and services',url:'https://apd.myflorida.com/',snippet:'Official Florida Agency for Persons with Disabilities information and service resources.',domain:'apd.myflorida.com',source:'Official resource'},
+ {title:'Florida DOE — Requesting student records',url:'https://www.fldoe.org/newsroom/public-records-requests.stml',snippet:'Florida DOE explains that student education records are held by the school district where the student attended, not by the state Department of Education.',domain:'fldoe.org',source:'Official resource'},
+ {title:'Florida DOE — School district contacts',url:'https://www.fldoe.org/accountability/data-sys/school-dis-data/superintendents.stml',snippet:'Official directory of Florida school district contacts.',domain:'fldoe.org',source:'Official resource'},
+ {title:'Florida DOE — K-12 public schools',url:'https://www.fldoe.org/schools/k-12-public-schools/',snippet:'Official public school information and district contact guidance.',domain:'fldoe.org',source:'Official resource'}
+];
+export default async function handler(req,res){
+ res.setHeader('Cache-Control','s-maxage=300, stale-while-revalidate=600');
+ if(req.method!=='GET'){res.statusCode=405;return res.json({error:'Method not allowed'});}
+ const q=String(req.query?.q||'').trim().slice(0,120);
+ if(!q){res.statusCode=400;return res.json({error:'Enter a general topic to search.'});}
+ if(/@|(?:\+?\d[\d\s().-]{6,}\d)/.test(q)){res.statusCode=400;return res.json({error:'Search only general topics. Remove email addresses, phone numbers, and identifying numbers.'});}
+ const query=q+' site:gov OR site:myflorida.com OR site:fldoe.org OR site:k12.fl.us OR site:myflfamilies.com';
+ try{
+  const response=await fetch('https://html.duckduckgo.com/html/?q='+encodeURIComponent(query),{headers:{'User-Agent':'Mozilla/5.0 (compatible; SupportHubResourceSearch/1.0)','Accept':'text/html'}});
+  if(!response.ok)throw new Error('Public search provider returned '+response.status);
+  const html=await response.text(),matches=[],regex=/<a[^>]*class="result__a"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;let m;
+  while((m=regex.exec(html))&&matches.length<12){const url=unwrap(m[1]),title=decodeHtml(m[2]);if(!url||!official(url)||!title)continue;const tail=html.slice(regex.lastIndex,regex.lastIndex+1800);const sm=tail.match(/class="result__snippet"[^>]*>([\s\S]*?)<\/td>/i);let snippet=sm?decodeHtml(sm[1]):'Official government or school-district search result.';let domain='';try{domain=new URL(url).hostname.replace(/^www\./,'')}catch{}if(!matches.some(x=>x.url===url))matches.push({title,url,snippet,domain,source:'Live official-source search'});}
+  const results=[...matches,...curated.filter(c=>!matches.some(m=>m.url===c.url))].slice(0,10);
+  return res.status(200).json({query:q,results,live:matches.length>0,notice:matches.length?'': 'Live search returned no matching official pages; showing curated official starting points.'});
+ }catch(error){return res.status(200).json({query:q,results:curated,live:false,notice:'Live search is temporarily unavailable; showing curated official starting points instead.'});}
+}
