@@ -31,6 +31,15 @@ To disconnect, use the Disconnect control in the email draft area. If the Google
 
 **Do not put OAuth client secrets or encryption keys in source code or chat.** Agency IT/security must approve the OAuth application, scopes, account, retention, and deployment before use with any real applicant information.
 
+## Live resource search setup
+
+For reliable in-app live results, create a Google Programmable Search Engine configured to search the web (the application adds official-domain filters to each query), enable the Custom Search JSON API in the Google Cloud project, and configure these Vercel production environment variables:
+
+- `GOOGLE_CSE_API_KEY` — API key restricted to the Custom Search JSON API
+- `GOOGLE_CSE_ENGINE_ID` — Programmable Search Engine ID
+
+Redeploy after adding them. Search results are still filtered server-side to official government and Florida school-district domains. If the Google search credentials are not configured or the provider is unavailable, the endpoint attempts public search fallbacks and then returns curated official sources with a notice. Never put search API credentials in frontend code.
+
 ## Import behavior
 
 - JSON accepts an array or an object containing a `cases` array.
