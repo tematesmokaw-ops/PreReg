@@ -1,0 +1,8 @@
+import React,{useEffect,useMemo,useState} from 'react';
+import{createRoot}from'react-dom/client';
+import{Activity,AlertTriangle,Archive,ArrowUpRight,Check,CheckCircle2,ChevronDown,ClipboardList,Copy,Download,FileCheck2,FilePlus2,FileText,HeartHandshake,LayoutDashboard,LockKeyhole,Mail,MessageSquareText,Plus,Search,Send,ShieldAlert,Trash2,Users,X}from'lucide-react';
+import './style.css';
+const KEY='pre-enrollment-hub-demo-v1';
+const seed=[
+{id:'c101',name:'Alex Morgan',program:'Medicaid HCBS Waiver',status:'Crisis / Urgent',contact:'Jordan Morgan (Parent)',phone:'(555) 010-2101',email:'jordan@example.test',updated:'Today, 9:15 AM',notes:'Caregiver reports medication supply is running low; specialist assessment remains outstanding.',documents:[{id:'d1',name:'Specialist Functional Assessment',status:'Missing',provider:'Neurology clinic'},{id:'d2',name:'Signed Release of Information',status:'Received',provider:'Family'},{id:'d3',name:'Proof of Eligibility',status:'Verified',provider:'Benefits office'}],logs:[{id:'l1',date:'Today, 9:15 AM',trigger:'Medication access',summary:'Called clinic triage and requested a same-day callback. Follow-up scheduled for 3 PM.'}]},
+{id:'c102',name:'Taylor Rivera',program:'Dual-Eligible Support',status:'Pending Records',contact:'Self / Casey Rivera (Daughter)',phone:'(555) 010-2102',email:'casey@example.test',updated:'Yesterday',notes:'Home support authorization is needed before planned discharge.',documents:[{id:'d4',name:'Discharge Summary',statu¶»§q«^
