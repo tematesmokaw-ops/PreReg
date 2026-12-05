@@ -30,3 +30,21 @@
 .import-drop input{max-width:210px;font-size:11px}
 .import-message{font-size:12px;color:#32855f}
 @media(max-width:700px){.call-log-form{grid-template-columns:1fr}.call-log-form .call-notes{grid-column:auto}.add-document-form{grid-template-columns:1fr}.resource-search{flex-direction:column}.quick-actions{margin-top:0}}
+
+
+/* Live resource results, reviewed import preview and Gmail OAuth controls */
+.resource-results{display:grid;gap:10px;margin-top:12px}
+.resource-hit{border:1px solid #e8edf4;border-radius:9px;padding:13px;background:#fff}
+.resource-hit a{color:#4f5fbd;font-weight:700;font-size:13px;text-decoration:none}
+.resource-hit a:hover{text-decoration:underline}
+.resource-hit p{font-size:12px;line-height:1.55;color:#667287;margin:7px 0}
+.resource-hit small{font-size:10px;color:#929db0}
+.import-preview-head{display:flex;justify-content:space-between;gap:12px;margin:14px 0 8px;font-size:12px;color:#46536a}
+.import-preview-table{overflow:auto;border:1px solid #e8edf4;border-radius:8px;margin-bottom:12px}
+.import-preview-table table{border-collapse:collapse;width:100%;font-size:11px;text-align:left}
+.import-preview-table th,.import-preview-table td{padding:9px;border-bottom:1px solid #edf0f5;white-space:nowrap}
+.import-preview-table th{background:#f7f8fb;color:#657188}
+.gmail-connected{font-size:10px;color:#32855f;font-weight:700}
+.gmail-setup-note{font-size:10px;line-height:1.5;color:#8b6a36;max-width:290px}
+.draft-actions{align-items:center}
+@media(max-width:700px){.import-preview-head{flex-direction:column}.draft-actions{align-items:flex-start}}
